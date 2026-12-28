@@ -1,0 +1,170 @@
+# drnefario
+
+drnefario is a ZeroG Mercury One.1 on an Ender 5 Plus-size frame, being rebuilt with ZeroG's Hydra (a bed on
+three independent lead screws) and with pieces of ZeroG's Nebula frame. It is made from two earlier Mercury
+machines, thebrain and pinky, which were taken apart for it. This repository holds what is known about the build
+and the printable parts for it.
+
+- **What is decided, on hand and fitted**: this page.
+- **What was said, read and done, by date**: [`docs/notes.md`](docs/notes.md), the running log.
+- **What was decided and why, and what was rejected**: [`docs/decisions.md`](docs/decisions.md).
+- **The frame**, as read from ZeroG's CAD and as the owner measured it: [`docs/frame-geometry.md`](docs/frame-geometry.md).
+- **The two donor machines' own notes**: [`docs/thebrain.md`](docs/thebrain.md), [`docs/pinky.md`](docs/pinky.md)
+  and [`docs/mercury-one-motion.md`](docs/mercury-one-motion.md). They are records of printers that no longer
+  exist, kept for the parts that went into this one and for what was measured on them.
+- **An earlier plan under the same name**, a Voron 2.4 at 250 mm, shelved:
+  [`docs/voron-2.4-250-plan.md`](docs/voron-2.4-250-plan.md). Kept for what it worked out about the Octopus, CAN,
+  the Eddy Duo, Chariot and DownDraft.
+- **The parts**: [`parts/`](parts/), each folder with its own README.
+
+There is no Klipper configuration for drnefario yet. The shared macro files it will use are in
+[farhoodliquor/printer-configs](https://git.farh.net/farhoodliquor/printer-configs). The Mercury machines' own
+config files left that repository on 2026-12-17 and are in its history: the last commit that has them is the
+parent of `0eca167`.
+
+State on 2026-12-28. **The machine is being built, and nothing on this page was seen on it by anyone but the
+owner.** "Decided" means the owner chose it; it does not mean bought or fitted. Where the state of something is
+not known, the page says so.
+
+## What it is for
+
+The owner, 2026-12-02: "i'm looking to use the p1s to make something ultimately WAY better than it, i'm
+rebuilding my zerog with hydra, the goals for the first build are size, speed, and consistent first layer
+leveling/quality via kinematic bed leveling + sensors".
+
+- Its place in the fleet: "the zerog will be size but at as extreme a quality as achievable with a 0.6mm+
+  nozzle" (2026-12-02).
+- It prints PLA and PETG in the open: "this isnt' an abs printer" (2026-12-11). No chamber and no enclosure
+  are planned.
+- Its own printed parts are ABS, printed on the owner's Bambu P1S.
+- The owner is "trying to add up every single marginal gain I can within the construct of the build"
+  (2026-12-05).
+
+## The machine
+
+| | | Source and state |
+|---|---|---|
+| Base | ZeroG Mercury One.1, CoreXY, on an Ender 5 Plus-size frame. Bed about 370 mm square | the donors |
+| Frame | Bottom ring with 2040 side extrusions and 2020 front and rear; printed bars fill the 20 mm step. The two top side extrusions (2020, 554.04 mm) are to be replaced by 600 mm ones, as on Nebula | the owner, 2026-12-12 and 2026-12-04. The 2040 sides are fitted. Whether the 600 mm pieces are fitted is not recorded |
+| X and Y drive | All-wheel drive: four motors, two per belt | decided 2026-11-29 and again 2026-12-07 |
+| Rear motor mounts | ZeroG's stock towers with Nebula's bottoms, in the stock position | decided 2026-12-04 |
+| Front motor mounts | stanciuandrei_'s front AWD mounts, recut for this build | decided 2026-12-07 |
+| X carriage | Voron Chariot, on an MGN12 rail on the front face of the X extrusion, with four belt ends coming to it | agreed 2026-11-29; the rail's place by the owner, 2026-12-04 |
+| Z | Hydra: three lead screws, one motor each, brass Oldham couplers at the nuts, a thrust bearing between each motor and its coupler | the owner, 2026-12-05. The left and right Z motor mounts were on the frame on 2026-12-12 |
+| Bed | Hydra's plate on three points. The heater is 1000 W at mains voltage | the owner, 2026-12-11 and 2026-12-21. Which plate the owner has is not recorded |
+| Toolhead | Voron DownDraft with two 5015 blowers (GDSTime, 8500 rpm) | decided 2026-11-29 and 2026-12-02 |
+| Extruder | Orbiter 2, on hand | 2026-12-19: "seems like i should just use the orbiter as is" |
+| Hotend | Not settled in these notes. A Dragon HF is on hand (2026-11-29); the owner spoke of a Dragon Ace on 2026-12-01; DownDraft's `Dragon_Mount.stl` is in the owner's print project. A Phaetus Dragonfly BMO is also on hand | |
+| Probe | BTT Eddy Duo, set to USB, also the Z endstop. No nozzle-touch pin: Hydra leaves no place for one | decided 2026-12-11 |
+| Extra switches | Two on X and two or four on Y, read as buttons, for measuring travel, lost steps and racking | planned 2026-12-11 |
+| Colours | Black with grey, by the owner's print project (`Generic ABS` and `Sparta 3D ABS Sparkle`). Not stated by the owner in words | project file of 2026-12-09 |
+
+### Motors and drivers
+
+| Where | Motor | From |
+|---|---|---|
+| A and B, four motors | OMC 17HM19-2004S: 0.9°, 2.0 A, 46 N·cm, 24 mm shafts | thebrain, which had four |
+| Z, three motors | Three of pinky's four 1.8°, 2.5 A motors: two Fabreeko Honey Badger 42HS48-25044A and two LDO 42STH48-2504AC | pinky. Which three is not recorded |
+| Extruder | The Orbiter 2's own | |
+
+- Drivers: the Octopus carries eight TMC2209 (the owner, 2026-11-29). Four A/B and three Z use seven sockets;
+  the extruder runs from the toolhead board. Two TMC2240 were ordered on 2026-11-25 for an earlier plan.
+- From the AWD mod's own README, for the config when it is written: the bearing stacks and pulleys on the X
+  joints are turned over, the X and Y motors swap and reverse, and the two front motors are `stepper_x1` and
+  `stepper_y1`. An extra switch never becomes an endstop of its own for one AWD motor.
+- thebrain's same motors on one pair of TMC2209 at 1.35 A ran clean to 400 mm/s and 10,000 mm/s² on 2026-11-27
+  ([`docs/thebrain.md`](docs/thebrain.md)).
+
+### Electronics and power
+
+| | | Source |
+|---|---|---|
+| Controller | BTT Octopus V1.1. The owner gives its MCU as an STM32F446 | the owner, 2026-11-25; it is in the enclosure picks of 2026-12-03 and the relay plan of 2026-12-20 |
+| Toolhead board | Mellow Fly SHT42 on CAN, the board both donors used. It carries the X endstop and the accelerometer | 2026-12-06 (its mount), 2026-12-11 |
+| CAN interface | Mellow FLY-UTOC, USB to CAN | 2026-12-20 (its holder) |
+| Host | A Raspberry Pi with its holes drilled out for M3, booting from an SSD, on wired Ethernet | the owner, 2026-12-11 and 2026-12-21 |
+| 24 V supply | Mean Well RSP-500, taken to be the 24 V model (21 A) | the owner, 2026-12-02 |
+| 5 V for the Pi | A Tobsun EA50-5V converter on the 24 V supply | decided 2026-12-20 |
+| Bed power | Mains through an SSR (an Inkbird puck) on a 40 × 40 mm heatsink with two 2510 fans | 2026-12-21 |
+| Switching | One 30 A relay module (Songle SLA-05VDC-SL-C) switches mains into the bed's SSR. 24 V DC goes out through 10 A relay modules, the UTOC on one of its own. The supply's mains input is not switched by a relay | decided 2026-12-20; the UTOC's own relay is a leaning |
+| DIN rail | Aluminium, 10.37 mm deep by the owner's caliper. The standard steel rail is 7.5 mm | 2026-12-05 |
+| Bay | ZeroG's printed electronics enclosure under the frame: Ender 5 Plus skirt, 38 mm feet, a switched IEC inlet. Cut panels, taken as 3 mm thick from the printed parts; the bottom one is ordered at stock size | 2026-12-03, 2026-12-04 |
+| Already there, by the owner's word | A camera with fixed lighting, a filament motion sensor, a metered smart plug, backups | 2026-12-11 |
+
+What BigTreeTech's documents say about the Octopus V1.1 (MCU and crystal, CAN on PD0/PD1, the firmware build)
+is in [`docs/voron-2.4-250-plan.md`](docs/voron-2.4-250-plan.md) under "Controller". The chip's marking on the
+owner's board has not been read.
+
+## Software
+
+- Nothing is installed or written for drnefario in these notes: no host set-up, no config, no slicer presets.
+- The owner's rule for every printer: mainline Klipper or Kalico, no other fork (2026-12-07). Both donors ran
+  Kalico `v2026.11.00`.
+- The donors' slicer profiles and the standard test piece are described in
+  [`docs/mercury-one-motion.md`](docs/mercury-one-motion.md). They were for a 0.6 mm nozzle on other mechanics.
+
+## Whose designs these are
+
+| Part | By | Where | Licence |
+|---|---|---|---|
+| Mercury One.1 | ZeroG | [github.com/ZeroGDesign/MercuryOne](https://github.com/ZeroGDesign/MercuryOne) | CC BY-NC-SA 4.0 |
+| Hydra | ZeroG | [github.com/ZeroGDesign/Hydra](https://github.com/ZeroGDesign/Hydra) | CC BY-NC-SA 4.0 |
+| Nebula | ZeroG | [github.com/ZeroGDesign/Nebula](https://github.com/ZeroGDesign/Nebula) | CC BY-NC-SA 4.0 |
+| Electronics enclosure | ZeroG | [docs.zerog.one](https://docs.zerog.one/manual/build/electronics_enclosure/printed_files) | CC BY-NC-SA 4.0 |
+| Front AWD motor mounts | stanciuandrei_ | [his fork of ZeroG's UserMods](https://github.com/Stanciu-Andrei/UserMods/tree/main/Mercury_One/stanciuandrei_/AWD_Mod/AWD_MotorMounts_Front) | taken as CC BY-NC-SA 4.0, see the folder |
+| Chariot X carriage | Voron Design | [github.com/VoronDesign/voron-chariot](https://github.com/VoronDesign/voron-chariot) | GPL-3.0 |
+| DownDraft toolhead | Voron Design | [github.com/VoronDesign/voron-downdraft](https://github.com/VoronDesign/voron-downdraft) | GPL-3.0 |
+| DIN rail holder for a relay module | Printables model 390059 | [printables.com/model/390059](https://www.printables.com/model/390059-din-rail-holder-for-cheap-chinese-relay) | not known |
+| TPU foot | "Enderwire TPU foot v3", from the owner's download | not recorded | not known |
+
+The owner on ZeroG's parts, 2026-12-02: they are CC BY-NC-SA 4.0, and anything made from them "must inherit" it.
+
+## Parts in this repository
+
+| Folder | What | State |
+|---|---|---|
+| [`parts/hydra/`](parts/hydra/) | ZeroG's Hydra printed parts, unchanged: three arms, three Z motor mounts, the Mini Tanks and three small parts. The owner's Bambu Studio project for the arms and mounts. A thrust bearing spacer drawn for this build | Spacer **printed** in ABS, fits (2026-12-07). The left and right motor mounts were **on the frame** on 2026-12-12. The rest: not recorded |
+| [`parts/nebula/`](parts/nebula/) | The two Nebula stepper tower bottoms, unchanged | On the plates of the owner's print project. Printing not recorded |
+| [`parts/awd/`](parts/awd/) | stanciuandrei_'s front AWD motor mounts: the stock parts, two recut sets (for 5 mm shoulder screws, and for plain M3 screws with sleeves) and the script that makes them | The bottoms of one set were printed on 2026-12-08 from a wrong file and scrapped; the files were corrected that day. The shoulder-screw set is on the plates of the owner's print project. A good print is not recorded |
+| [`parts/chariot/`](parts/chariot/) | Voron's Chariot X carriage: the whole repository | Main mount and front plate are on the print project's plates. Printing not recorded |
+| [`parts/downdraft/`](parts/downdraft/) | DownDraft's two 5015 fan mounts changed for the GDSTime blower's taller outlet. Its low front mount with the ZeroG mark and a two-colour pattern, and again with a drawing of Dr. Nefario. Its umbilical mount with holes for the Fly SHT42 | The left fan mount was **printed** on 2026-12-02 in an earlier version. The files as they are now: not recorded as printed |
+| [`parts/electronics-enclosure/`](parts/electronics-enclosure/) | ZeroG's enclosure set from its configurator, unchanged. Drop brackets recut for the 10 mm rail. 40 mm fan mounts. A skirt centre piece made into a cable passthrough. A two-colour centre logo. Clip-on DIN holders for the relays, the UTOC, the 5 V converter, the Pi and the SSR. Two shelved panel designs. The owner's print project for the whole build | The 30 A relay holder was **printed** twice in ABS in earlier versions; the second fitted worse. The holders as they are now, with hex nuts, are unprinted. The rest: not recorded |
+| [`parts/bottom-ring-filler/`](parts/bottom-ring-filler/) | Printed bars that fill the 20 mm step above the front and rear bottom extrusions | Front pieces **printed**, fit (2026-12-13). Rear pieces **printed** lying down and 0.75 mm short from ABS shrink (2026-12-15); the fix is in the slicer, not the file |
+| [`parts/endstop-mount/`](parts/endstop-mount/) | A mount for a lever-switch endstop board on 2020 extrusion, for the extra switches | Unprinted |
+| [`parts/tpu-feet/`](parts/tpu-feet/) | A 35 mm TPU foot for an M5 screw | Unprinted |
+
+Carried over on 2026-12-28 from [farhoodliquor/printers](https://git.farh.net/farhoodliquor/printers)
+(`parts/drnefario/` at commit `fe9b735`), file for file, with three READMEs corrected for the new paths. Four
+things were only on the owner's computer until now and are in a repository for the first time: the relay
+holders (`parts/electronics-enclosure/din-relay-holder/`), the recut 5020 fan bracket
+(`parts/electronics-enclosure/din-drop-bracket-10mm-rail/`), the TPU foot and the owner's print project
+(`parts/electronics-enclosure/electronics-enclosure.3mf`).
+
+### Not here
+
+- **Anything about the network or accounts.** Host names, addresses and tokens stay on the host.
+- **A configuration.** None exists yet.
+- **The rest of the upstream designs**: ZeroG's CAD (`Hydra_5Plus.zip`, Nebula's frame drawings), DownDraft's
+  other parts, CAD and manual, and the parts of each repository this build does not print. Each folder's README
+  names the commit it was taken at.
+- **The donors' host files** (their `printer.cfg`, saved values, Moonraker files). The values that mattered are
+  copied into their notes.
+
+## Licence
+
+- This repository's own work (notes, scripts, the thrust bearing spacer, the endstop mount, the bottom-ring
+  filler, the 40 mm fan mounts, the glass deck brackets): GPL-3.0, see `LICENSE`.
+- `parts/hydra/`, `parts/nebula/`, `parts/awd/` and `parts/electronics-enclosure/` hold ZeroG's files and parts
+  made from them: CC BY-NC-SA 4.0. Each folder says what was changed.
+- `parts/chariot/` and `parts/downdraft/` are Voron Design's, GPL-3.0.
+
+This repository is private. Not settled, and to be looked at before it is ever made public:
+
+- `parts/electronics-enclosure/din-relay-holder/`: made from Printables model 390059, whose licence is not known.
+- `parts/electronics-enclosure/din-drop-bracket-10mm-rail/`: a recut of a file whose page is not recorded.
+- `parts/tpu-feet/`: a redraw of a foot whose author is not recorded.
+- `parts/downdraft/front-mount-zerog/`: GPL-3.0 geometry carrying ZeroG's mark, which comes from CC BY-NC-SA
+  material.
+- `parts/downdraft/front-mount-nefario/`: a drawing of a film character.
+- `parts/electronics-enclosure/electronics-enclosure.3mf`: holds cable duct parts and a foot whose source is
+  not recorded.
