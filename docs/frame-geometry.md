@@ -26,10 +26,13 @@ Z motor. Left and right are as seen from the front. In ZeroG's CAD +Y is the rea
 
 | | ZeroG's Hydra CAD | The owner's machine |
 |---|---|---|
-| Top side extrusions | Notched 2040 | 2020, 554.04 mm long (the owner measured, 2026-12-04). To be replaced by 600 mm pieces |
+| Top side extrusions | Notched 2040 | Both 600 mm 2020s installed as of 2026-12-29, replacing the 554.04 mm pieces measured on 2026-12-04 |
 | Bottom ring, sides | 2020 | 2040, with their bottom faces level with the front and rear 2020 (the owner, 2026-12-12) |
 | X rail | On top of the X extrusion, with an EVA toolhead | On the front face, "mercury 1.1 style, 4 belts coming into the front mounted carriage" (the owner, 2026-12-04) |
-| DIN rail | 7.5 mm deep | Aluminium, 10.37 mm deep (the owner measured, 2026-12-05) |
+| DIN rails | Three left to right, 7.5 mm deep | Two front to back (the owner, 2026-12-28), aluminium, 10.37 mm deep (the owner measured, 2026-12-05) |
+
+The [SolidCraft layout](../cad/din-rails.png) provisionally places the rail centres at the thirds of
+the 498 mm opening, 166 mm apart at X ±83 mm.
 
 Do not take a profile, a rail position or a height from the CAD for this machine without checking it against
 this table first.
@@ -67,6 +70,17 @@ The owner reused 2040 for the two bottom side extrusions. Their bottom faces are
 - Anything that sits on the front or rear of the bottom ring now sits on a bar. Anything that hangs below the
   ring is unchanged. A part drawn for a 2020 ring that fastens to a side uses the 2040's lower slot.
 
+### Rear filler fit
+
+Both rear fillers were installed by 2026-12-29 and remain short. The Dec 15 print was about
+0.75 mm short at the M3 end. Measure each installed gap before choosing an adjustment.
+Keep the [nominal 218.5 mm model](../parts/bottom-ring-filler/#lying-down-the-rear-file) unchanged.
+
+| Rear filler | M3-end gap (mm) | Adjustment | Gap after adjustment (mm) | Screw alignment |
+|---|---:|---|---:|---|
+| Left | — | Pending | — | — |
+| Right | — | Pending | — | — |
+
 ## Under the frame: skirt, panel and DIN brackets
 
 Measured on 2026-12-12 from ZeroG's skirt STLs. Heights are below the M5 holes of a DIN drop bracket, for a
@@ -91,7 +105,8 @@ Measured on 2026-12-12 from ZeroG's skirt STLs. Heights are below the M5 holes o
 
 ## The top side extrusions and the rear motor towers
 
-The plan of 2026-12-04; whether it is built is not recorded.
+The owner confirmed both 600 mm side extrusions installed on 2026-12-29. The tower positions and
+fasteners below follow the 2026-12-04 plan.
 
 - The two top side extrusions, 2020 and 554.04 mm long, are replaced by 600 mm ones. That is 45.96 mm more, all
   of it at the rear. The towers and motors stay where they are, so the belts keep their length; the new length
@@ -102,7 +117,7 @@ The plan of 2026-12-04; whether it is built is not recorded.
 - About 5 to 8 mm of extrusion is left behind each tower (5 from ZeroG's CAD on a 555 mm piece, 8 by the
   owner's figure). The two ends become the rearmost points of the machine. Rail end stops are needed at the
   rear of both Y rails.
-- The bottom ring, skirt and panels stay at stock length: the bottom panel was already ordered.
+- The bottom ring, skirt and panels stay at stock length. The owner confirmed the bottom panel installed on 2026-12-29.
 
 Nebula's own frame, from its drawing, for comparison: 2 × 2040 × 600 mm bottom Y, 2 × 2020 × 600 mm Y at gantry
 level (5 mm through holes 10 mm from each end and 55 mm from one end), 3 × 2020 × 498 mm bottom X, 2 × 2020 ×

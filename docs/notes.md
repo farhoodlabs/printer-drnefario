@@ -150,11 +150,56 @@ called the first shroud's shape weird. The bed is 1000 W.
 
 **2026-12-28.** Notes and parts moved to this repository.
 
+**2026-12-29.** The owner confirmed the DIN rail drop brackets, skirt, stepper mounts and XY joints
+are [**printed and ready**](print-build.md#frame-and-motion). Both 600 mm upper side extrusions, the bottom
+panel, all three Hydra Z drives, the bed, heater and Z cable chain are [installed](print-build.md#hardware-and-assembly).
+The owner reported that [no steppers are wired yet](print-build.md#stepper-wiring).
+The four OMC 0.9° motors stay on XY. The owner chose four TMC5160T Pros for XY and three TMC2209s
+for Hydra Z. The TMC2240s are tentatively reserved for another build.
+
+**2026-12-29.** The owner proposed stacking the Pi above its 2.5-inch boot drive. The
+[two shared DIN brackets](../parts/electronics-enclosure/pi-ssd-din/) have a separate SolidCraft
+fit study and an ABS test slice.
+
+**2026-12-29.** The owner confirmed the skirt, XY joints, stepper mounts and both front and rear
+filler pairs are [installed](print-build.md#frame-and-motion). The rear fillers are still short.
+[Measure each installed gap](frame-geometry.md#rear-filler-fit), adjust and recheck the fit.
+
+**2026-12-29.** The owner confirmed the [X beam and rail, both Y guides and carriages, four XY
+motors, pulleys and idlers](print-build.md#x-and-y-motion) are installed. Both GT2 belts and the
+toolhead remain to install. Stepper wiring is still 0 of 8.
+
+**2026-12-29.** The owner proposed moving the UTOC to the rear left for toolhead access and
+keeping the Inkbird at the rear right for bed lead reach. Each has its switching relay immediately
+in front. The [separate rail study](../cad/README.md#rear-relay-layout) uses the shared Pi/SSD
+mount farther forward. These are dry-fit positions. The second 10 A relay's load is open.
+
+**2026-12-29.** The revised [bay layout](../cad/README.md#rear-relay-layout) puts the Pi over
+the SSD at the front left. All mains stays on the right. Both supplies remain on with the main
+switch. The two 30 A relay positions are for the Inkbird AC feed and the Octopus DC feed.
+One 10 A module stays with the UTOC. The other is spare.
+
+**2026-12-29.** The owner reports 30 A at 30 VDC on the relays. The board markings show two NCs
+and a COM. Initial testing contradicts the labels. [Map both boards separately](print-build.md#relay-contact-checks)
+before wiring. No terminal identities or load ratings have been verified.
+
+**2026-12-29.** The owner clarified the [right rail layout](../cad/power.png). The RS-25-5 stays
+at the front, followed by the RSP-500-24. Both supplies and their mounts turn 180° in their original
+footprints so both terminal blocks face the front intake. Cable access remains unverified.
+
+**2026-12-29.** The owner reported an unusable Pi/SSD arm print. The four Pi pads started
+on unsupported shelves. [Revision B](../parts/electronics-enclosure/pi-ssd-din/#print-revision)
+slopes the pad undersides, pitches the screw hole roofs and steps the SSD recesses for
+0.20 mm layers. The revised pair has been sliced. Printing and fit remain unverified.
+
 ## What is on hand, as far as it was said
 
 Not an inventory: nothing was counted.
 
-- **Frame and motion:** both donors' frames and gantries; 2040 for the bottom sides (fitted); a spare cross
+- **Installed:** 2040 bottom sides, 600 mm upper sides, stock-size bottom panel, skirt, XY joints,
+  stepper mounts, front and rear fillers, X beam and rail, both Y guides and carriages, four XY motors,
+  pulleys, idlers, Hydra Z, bed, heater and Z chain. Rear filler fit remains open.
+- **Frame and motion:** both donors' frames and gantries; a spare cross
   brace; three or four 1.8° motors and four 0.9° motors; F695 bearings and shims of 1 mm and 0.5 mm; toothed
   idlers with flanges filed to 15.5 mm; brass Oldham couplers and thrust bearings; MGN12 rails, some of them
   450 mm.
@@ -162,11 +207,10 @@ Not an inventory: nothing was counted.
   BTT Eddy Duo; a Mellow Fly SHT42.
 - **Electronics:** a BTT Octopus V1.1 with eight TMC2209; two TMC2240 (ordered 2026-11-25); a Mellow FLY-UTOC;
   a Raspberry Pi 4 and an SSD; a Mean Well RSP-500; a Tobsun EA50-5V; an Inkbird SSR with a 40 × 40 heatsink;
-  a 30 A relay module and two 10 A ones; Winsinn 2510 fans; a 10.37 mm aluminium DIN rail.
-- **Ordered:** the bottom panel, at stock size (by 2026-12-04). Shoulder screws for the AWD mounts were being
-  ordered on 2026-12-07.
+  two 30 A relay modules and two 10 A ones, Winsinn 2510 fans and 10.37 mm aluminium DIN rail.
+- The owner was ordering shoulder screws for the AWD mounts on 2026-12-07.
 - **Not known:** the bed plate and its heater's make; the lead screws; the hotend that will be fitted; which
-  parts are printed beyond those listed in the README.
+  parts are printed beyond those in the [print and build table](print-build.md).
 
 ## Printing the parts
 
@@ -212,13 +256,12 @@ None of this exists yet. Each motion test needs the owner's go.
 
 ## To find out
 
-- The bed plate, its heater, its thermistor and its three mounting points.
+- The installed bed plate and heater models, the thermistor type and the three mounting point locations.
 - The lead of the Z screws; the Z rails' length as fitted; Z travel.
 - Which hotend goes on, and its thermistor.
-- Whether the 600 mm top extrusions and the cross brace are fitted.
+- Whether the cross brace is fitted between the 600 mm top extrusions.
 - Which AWD set was printed in the end, and with which screws.
 - Whether Chariot fits the X rail and belts, and where the Eddy sits on it.
 - The marking on the Octopus's MCU (STM32F446 or STM32F429: the crystal and the firmware build differ).
 - What drives the relays, and whether the metered plug sits upstream of everything.
 - Which touchscreen, camera and lights go on.
-- The owner's answer on the Dr. Nefario front mount.

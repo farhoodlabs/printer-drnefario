@@ -2,7 +2,8 @@
 
 ZeroG's electronics enclosure for the ZeroG rebuild: a printed skirt that turns the space under the frame into an
 electronics bay, with DIN-rail mounts for the boards and power supplies.
-The files are ZeroG's own and are unchanged. Nothing here has been printed or cut yet.
+The original ZeroG files are unchanged. On 2026-12-29 the owner confirmed the **skirt is installed**
+and the **DIN rail drop brackets are printed and ready**.
 
 ## Where it comes from
 
@@ -56,6 +57,12 @@ mounts, the cable passthrough, the two shelved panel designs, and
 
 None of these three was in `farhoodliquor/printers`, where these notes were first written; they exist in this
 repository only.
+
+## Shared Pi and SSD mount
+
+The [front and rear DIN brackets](pi-ssd-din/) put the M3-drilled Pi above its 2.5-inch SATA drive.
+The original print failed at the Pi pads. The revised left rail pair has sloped pads and
+its own SolidCraft study. It still needs a trial print at 0.20 mm layer height.
 
 ## Panel thickness
 
@@ -378,7 +385,8 @@ Print it as the original: the extrusion face on the bed, no supports. To make it
 slot and height are the recut 5020 bracket's above, as on the recut plain bracket, so the brackets share a rail. Outward is a fan mount with no
 rail, the fan standing into the skirt halfway up. Both print flat with no supports and take four M3 x 16 screws
 into captive nuts for the fan. The folder's README has the details, including where they sit against the skirt
-and bottom panel. Not printed.
+and bottom panel. The DIN drop brackets are **printed and ready**. The separate outward fan mount's
+print status is unconfirmed.
 
 ## A newer release exists
 

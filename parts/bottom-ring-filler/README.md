@@ -7,6 +7,9 @@ The front pieces were printed and fit on 2026-12-13. The rear ones, printed stan
 near the end, so the rear file now prints lying down (below). The owner printed those, and on 2026-12-15 found
 them about 0.75 mm short at the M3 end: ABS shrinkage along the length, which lying puts in X/Y (see Printing).
 
+**2026-12-29.** Both pairs are installed. The rear fillers still need adjustment.
+Record the [left and right gaps](../../docs/frame-geometry.md#rear-filler-fit) before changing compensation.
+
 | File | Contents |
 |---|---|
 | `Filler_Front_x2.stl` | One front piece, 20 x 20 x 228.75 mm plus the key, 64.9 cm3: a 42 mm solid end with its hole 20 mm from it. Print two |

@@ -2,7 +2,8 @@
 
 The bottom halves of the two rear stepper towers from ZeroG's Nebula, the enclosed frame for the Mercury One.1.
 They are ZeroG's stock tower bottoms with a short tail at the back, and they are the rear motor mounts chosen
-for the ZeroG rebuild. Both files are ZeroG's and unchanged. Nothing here has been printed yet.
+for the ZeroG rebuild. Both files are ZeroG's and unchanged. The [print and build table](../../docs/print-build.md#stepper-mount-sets)
+tracks stepper mounts as a group. The rear bottoms have no separate print confirmation.
 
 ## What is here
 

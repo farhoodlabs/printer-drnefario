@@ -2,7 +2,10 @@
 
 Two plates that hang from a bottom frame extrusion and carry a 40 x 40 mm fan (4010 by default). Inward is a DIN
 rail drop bracket for the owner's 10 mm aluminium rail with the fan on the bay side. Outward is a fan mount only,
-no rail, with the fan standing into ZeroG's skirt. Drawn here on 2026-12-12; not printed or fitted.
+no rail, with the fan standing into ZeroG's skirt. Both were drawn here on 2026-12-12.
+
+The owner confirmed the DIN rail drop brackets are **printed and ready** on 2026-12-29.
+The separate outward fan mount's print status and the fit of both parts remain unconfirmed.
 
 | File | Contents |
 |---|---|

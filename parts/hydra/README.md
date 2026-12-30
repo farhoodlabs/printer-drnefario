@@ -3,7 +3,9 @@
 The printed parts of ZeroG's Hydra, the three-point kinematic Z conversion going onto the ZeroG rebuild:
 an arm and a Z stepper mount for each of the left, right and rear positions, the Mini Tanks, and three small parts.
 The STLs are ZeroG's own and unchanged. `thrust-bearing-spacer/` is a part made for this
-build. Nothing here is recorded as printed yet.
+build. The owner reported that the printed spacer fits. The left and right Z mounts were on the frame on 2026-12-12.
+By 2026-12-29 all three Z drives, bed, heater and Z chain were installed. Stepper wiring was still pending.
+The [print and build table](../../docs/print-build.md#stepper-mount-sets) tracks stepper mounts as a group.
 
 ## What is here
 
@@ -43,8 +45,8 @@ Measured from the meshes on 2026-12-03:
 | `a_MGN9C_12x5.stl` (docs site, here) | 43.0 x 60.8 mm | 12.38 mm | 8.04 cm3 |
 | `Mini_Tank_12x5_9C.stl` (Hydra repository, not copied) | 28.9 x 20.0 mm | 12.40 mm | 2.61 cm3 |
 
-The docs-site file has three times the volume on a larger footprint, which fits a plate of all three tanks against
-a single one in the repository. Whether the tank itself differs between the two has not been checked.
+The docs-site STL contains three disconnected meshes, each 20.0 × 28.9 × 12.38 mm (checked 2026-12-29).
+Print one copy of the file for all three tanks. Other differences from the single tank have not been checked.
 The repository also has ten other Mini Tank sizes (`11-7x3` to `12x4-5`).
 
 ## Not copied here

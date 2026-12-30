@@ -79,7 +79,7 @@ unproven until printed and fitted, and a record like this one should say so each
   foot, the owner's print project and the SSD mounts. See R3.
 - Left as it was: `parts/drnefario/` and the donors' notes are still in `farhoodliquor/printers`. They were not
   asked to be removed, so they exist twice until that is done.
-- The repository is private.
+- The project now lives in the public [farhoodlabs/printer-drnefario](https://github.com/farhoodlabs/printer-drnefario) repository on GitHub.
 
 **R2. Upstream's parts are stored here unchanged, in the design's own folders** (2026-12-02 and 2026-12-13, **done**)
 - Each folder's README names the repository and commit, and says which files were compared by git blob hash.
@@ -91,7 +91,7 @@ unproven until printed and fitted, and a record like this one should say so each
   foot and the owner's print project. That caution was mine. On 2026-12-26 the owner said of the same caution
   on another printer: "this is not a rule" and "you're not the copyright police".
 - Decided: they are here, with what is and is not known about each stated in its README and in the README's
-  list of things to settle before the repository is ever made public.
+  [open questions about sources and licensing](../README.md#open-questions-about-sources-and-licensing).
 - The SSD mounts existed only in the owner's downloads folder; their script is lost.
 
 ## The build
@@ -143,8 +143,8 @@ unproven until printed and fitted, and a record like this one should say so each
   ordered the bottom", so the bottom ring, skirt and panels stay stock. Their top pieces are 2020: "it's going
   to be 2020 not 2040".
 - **Closed:** the inside-frame towers. Their folder was removed before it was ever committed.
-- Evidence: bounding boxes and bores read from ZeroG's, Voron's and the tower author's files. Nothing measured
-  on the machine. **Not known:** whether the 600 mm pieces are fitted.
+- The bounding boxes and bores come from ZeroG's, Voron's and the tower author's files. The owner confirmed
+  both 600 mm pieces installed on 2026-12-29. The tower fit remains unchecked.
 
 **F2. 2040 bottom sides, with printed bars in the gaps** (2026-12-12 to 2026-12-15; front **printed**, fits; rear **printed**, 0.75 mm short)
 - The owner reused 2040 for the bottom sides, which gives the bay 20 mm more height and leaves a 20 mm gap
@@ -161,7 +161,8 @@ unproven until printed and fitted, and a record like this one should say so each
   file, was wrong ("definitely shouldn't be longer"). Decided: the file stays at nominal and the slicer
   compensates.
 
-**F3. Cut panels are ordered; the printed ones are shelved** (2026-12-03, **closed**)
+**F3. Cut panels chosen, printed alternatives shelved** (2026-12-03, **closed**)
+- The owner confirmed the stock-size bottom panel installed on 2026-12-29.
 - A cut sheet was priced at about $65, so a printed bottom panel in four tiles and brackets to carry the old
   glass bed as the deck were drawn. The owner the same day: "i think i'm just going to order the panel".
 - Both designs stay in `parts/electronics-enclosure/` marked shelved. The bottom panel as drawn collides with
@@ -212,6 +213,9 @@ unproven until printed and fitted, and a record like this one should say so each
 
 ## Z and the bed
 
+On 2026-12-29 the owner confirmed that Hydra Z, the bed, heater and Z cable chain were installed.
+All [stepper wiring](print-build.md#stepper-wiring) was still pending.
+
 **Z1. Oldham couplers and thrust bearings on the Z screws** (2026-12-05 to 2026-12-07; spacer **printed**, fits)
 - The owner is fitting brass Oldham couplers at the nuts and a thrust bearing between each motor and its
   coupler. No anti-backlash nut: the bed hangs on the nuts.
@@ -229,7 +233,7 @@ unproven until printed and fitted, and a record like this one should say so each
 
 **Z3. A 1000 W bed on the mains** (2026-12-02, 2026-12-21, **decided**)
 - With a 500 W supply and several toolheads "eventually", the bed is heated from the mains through an SSR.
-- **Not known:** the plate and heater in hand, the thermal fuse, the thermistor.
+- The installed plate and heater models, thermal fuse and thermistor remain unconfirmed.
 
 ## Toolhead
 
@@ -250,11 +254,13 @@ unproven until printed and fitted, and a record like this one should say so each
   A first "fix" on the right mount filled that corner, taking it for outside air; a screw head would not have
   seated. Found when the owner reported daylight at the same place on the left mount. The corner stays open.
 
-**T3. The front mount's artwork** (2026-12-03 and 2026-12-04, **files only**)
+**T3. The front mount's artwork** (2026-12-03 to 2026-12-28, **decided**)
+- On 2026-12-28 the owner chose ZeroG Orbits for the machine. The faceplate prints in one piece, with
+  a black body and grey accents.
 - The ZeroG mark in place of the lit Voron logo, with a two-colour pattern. Of five patterns only Orbits is
   kept (the owner's pick), its inlay made 0.6 mm deep because the first depth let the layers bleed.
 - A Dr. Nefario version: the first try put themes round a bare pair of goggles and was rejected; the second
-  draws the character, with his goggle lenses as the lit logo. **Not answered** by the owner.
+  draws the character, with his goggle lenses as the lit logo. That version remains an alternative.
 - The first drawings were upside down: the Voron logo looks the same either way up, and the part's file
   coordinates were taken as up.
 
@@ -277,20 +283,39 @@ unproven until printed and fitted, and a record like this one should say so each
   and its CM4 went to bob.
 - Seven of its eight driver sockets are used. What BigTreeTech's documents say about the board is in the
   Voron plan under "Controller".
+- On 2026-12-29 the owner chose four TMC5160T Pros for the existing OMC AWD motors and three
+  independent TMC2209s for Hydra Z. The [suggested socket layout](print-build.md#suggested-octopus-v11-socket-layout)
+  groups the SPI and UART drivers to simplify jumper checks. The Orbiter uses the Fly SHT42.
 
-**E2. How power is switched** (2026-12-20, **decided**; the UTOC's own relay is a leaning)
+**E2. How power is switched** (2026-12-20, updated 2026-12-29)
 - How it got there:
   - 2026-12-11: line through a switch and one relay to both the supply and the bed's SSR.
   - 2026-12-18: one 30 A relay with a 5 V coil in place of an AC contactor and its pilot. An Omron-style
     MY2NJ the owner proposed is rated 5 A resistive and is only good as a pilot.
-  - 2026-12-20: the Pi is fed from a 24 to 5 V converter on the main supply, so the supply stays on and its
+  - The 2026-12-20 plan fed the Pi from a 24 to 5 V converter on the main supply, so the supply stayed on and its
     mains input is not switched. One relay switches mains into the bed's SSR. The 24 V side goes out through
     10 A relays, with the UTOC on one of its own so that the toolhead can be cut off apart from the Octopus.
-- The owner considers this the better and safer wiring.
-- Advice given with it, not confirmed as built: switch the line on the relay's COM and NO contacts, ahead of
-  the SSR; a relay module that a 3.3 V output can switch off; bed and supply together come near 80% of a 15 A
-  circuit.
-- **Not known:** what drives the relays.
+  - On 2026-12-28 the owner replaced the Tobsun converter in the plan with a separate Mean Well RS-25-5.
+    The [right rail](../cad/power.png) carries both supplies, the 30 A relay and the Inkbird. The owner
+    wants the Inkbird at the back so the bed leads can reach. The [left rail](../cad/controllers.png)
+    carries the Octopus, FLY-UTOC, Pi, SSD and two 10 A relays.
+  - On 2026-12-29 the owner proposed a [rear pair on each rail](../cad/README.md#rear-relay-layout).
+    A 10 A relay immediately in front of the FLY-UTOC keeps the toolhead connection at the back left.
+    The 30 A relay sits immediately in front of the Inkbird on the right for bed lead reach.
+  - The revised plan keeps both PSU inputs on the protected mains feed after the main switch.
+    Keeping mains on the right leaves the Pi and SSD available when the Octopus and toolhead
+    DC feeds are off. The right 30 A module is for the bed upstream of the Inkbird. The left
+    30 A module is for the Octopus and one 10 A module is for the toolhead. The other 10 A is spare.
+    The independent RS-25-5 stays in the plan.
+- **Hold both 30 A modules.** The owner reports 30 A at 30 VDC on the relays and duplicate NC markings
+  on the boards. The [Songle SLA sheet](https://files.seeedstudio.com/wiki/Grove-SPDT_Relay_30A/res/SLA-05VDC-SL-C_Datasheet.pdf)
+  lists 30 A at 30 VDC for TÜV NO and 20 A at 30 VDC in the Form C NO resistive table.
+  [Map each board](print-build.md#relay-contact-checks) separately. Verify exact model, applicable
+  rating, board and terminal limits, inrush, protection and control-loss behaviour for each load.
+  The [RSP-500-24](https://www.meanwell.com/Upload/PDF/RSP-500/RSP-500-SPEC.PDF) can deliver
+  21 A. The Octopus branch load remains unmeasured.
+- Keep an independent bed overtemperature cutoff. Verify the [SSR failure response](https://www.ia.omron.com/product/cautions/18/safety_precautions.html)
+  and what remains energized with the controller off. Control pins and supply clearances are open.
 
 **E3. Clip-on DIN holders, drawn to the rail and to published hole patterns** (2026-12-20 and 2026-12-21; the 30 A one **printed** twice in earlier versions; **files only** as they are)
 - One clip profile, from a downloaded relay holder, carries the 30 A relay, the 10 A relay, the UTOC, the
@@ -318,7 +343,14 @@ unproven until printed and fitted, and a record like this one should say so each
 - The first shroud tapered under the fans with the screw bosses standing out as columns. Redrawn as a plain
   block the size of the fan frames.
 
-**E5. The bay's rail and fans** (2026-12-05, 2026-12-12, 2026-12-18, **files only**)
+**E5. The bay's rails and fans** (2026-12-05, 2026-12-12, 2026-12-18, 2026-12-28)
+- The owner confirmed two rails running front to back on 2026-12-28 and asked for thirds for now.
+  The [layout](../cad/din-rails.png) uses 166 mm centres across the 498 mm opening. The spacing and
+  cut length remain provisional.
+- The owner specified 4010 intakes and 4020 exhausts on 2026-12-28. The layout uses one intake at
+  the front and one exhaust at the back of each rail. The inward brackets keep the thicker fans
+  on the bay side of the skirt. The [Inkbird](../cad/rear-fans.png) stays at the back of the right
+  rail, 12 mm forward of its first position to clear the exhaust. Its two 2510 fans remain in place.
 - The DIN rail is 10.37 mm deep. The owner, before a bracket was cut to that one number: "check the spec on
   aluminium din rail don't just go off my measurement". No standard has a 10 mm depth; makers' aluminium rails
   are 10.0 to 10.5 mm. The slot is 10.5 mm deep and loose elsewhere.
@@ -331,8 +363,16 @@ unproven until printed and fitted, and a record like this one should say so each
 - The owner counts these as there already: a camera with fixed lighting, wired Ethernet, a filament motion
   sensor, a metered smart plug, backups.
 - Room temperature comes from a home-automation sensor near the printer, not a thermistor on it.
-- To come with the config: board, host, probe and driver temperatures, a one-command health check, a belt
-  comparison.
+- Planned monitoring includes board, host and probe temperatures, a one-command health check and a belt
+  comparison. The selected Octopus drivers provide thermal warning flags. [Klipper's numeric temperature field](https://www.klipper3d.org/Status_Reference.html#tmc-drivers)
+  is unavailable on these modules.
+
+**E7. Pi over the boot SSD** (2026-12-29, **files only**)
+- The owner proposed putting the Pi above the drive to save rail space. The [prototype](../parts/electronics-enclosure/pi-ssd-din/)
+  reduces the rear-left span from 158 to 79.85 mm. Two brackets grip the rail, screw to the drive sides and
+  carry the drilled Pi on four bosses with captive M3 hex nuts. The Pi comes off separately.
+- The study uses the existing Pi 4 reference and assumes a 7 mm drive. SATA, USB and Ethernet face left.
+  The full layout keeps the independent mounts pending a physical trial.
 
 ## Software
 
@@ -365,19 +405,18 @@ Listed together because an audit should find them easily. All are Claude's unles
 
 ## Open and unverified
 
-**Not known about the machine:** the bed plate, heater and thermistor; the Z screws' lead; the Z rails; the
-hotend; whether the 600 mm top extrusions are fitted; which AWD set and which screws; what drives the relays;
-the Octopus's MCU marking; which screen, camera and lights.
+Open questions include the bed plate and heater models, thermistor type, Z screw lead, Z rail length,
+hotend, upper cross brace, AWD variant and screws, relay control, Octopus MCU marking, screen, camera and lights.
 
 **Not checked:** Chariot against the owner's X rail and belts; DownDraft on Chariot; the Eddy's place and height;
 the tail hole of the Nebula bottoms on the new extrusions; the DIN holders' nut slots and clips as printed; the
 SSD mounts' clip on this rail; anything about stiffness, vibration or heat.
 
-**Not decided by the owner:** the hotend; the Dr. Nefario front mount; a switch under each Z arm; whether
+**Not decided by the owner:** the hotend; a switch under each Z arm; whether
 `parts/drnefario/` and the donors' notes in `farhoodliquor/printers` are to be removed now that this repository
 exists.
 
-**Not printed, so no fit is known:** everything not marked printed in the README's table.
+The [print and build table](print-build.md) tracks printing, physical fit and installation separately.
 
 **Limits of this record:** the scripts' working folders from before 2026-12-21 are gone, so some checks named in
 the part READMEs (the rail fit checker, the STEP readers, the SSD mounts' script) cannot be run again. The part
