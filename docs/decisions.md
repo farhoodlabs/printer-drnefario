@@ -79,7 +79,7 @@ unproven until printed and fitted, and a record like this one should say so each
   foot, the owner's print project and the SSD mounts. See R3.
 - Left as it was: `parts/drnefario/` and the donors' notes are still in `farhoodliquor/printers`. They were not
   asked to be removed, so they exist twice until that is done.
-- The project now lives in the public [farhoodlabs/printer-drnefario](https://github.com/farhoodlabs/printer-drnefario) repository on GitHub.
+- Development continues in the public [farhoodlabs/printer-drnefario](https://git.farh.net/farhoodlabs/printer-drnefario) repository on Gitea.
 
 **R2. Upstream's parts are stored here unchanged, in the design's own folders** (2026-12-02 and 2026-12-13, **done**)
 - Each folder's README names the repository and commit, and says which files were compared by git blob hash.

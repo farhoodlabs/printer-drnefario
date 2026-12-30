@@ -1,5 +1,10 @@
 # Dr. Nefario
 
+> **[Dr. Nefario has moved to Gitea](https://git.farh.net/farhoodlabs/printer-drnefario).**
+> This GitHub repository is an archived snapshot. For current build notes, print files and CAD,
+> visit the [project on Gitea](https://git.farh.net/farhoodlabs/printer-drnefario) or clone it with
+> `git clone https://git.farh.net/farhoodlabs/printer-drnefario.git`.
+
 ![SolidCraft rendering of the planned Dr. Nefario build, with four XY motors, the DownDraft toolhead above the gold Hydra bed and the electronics bay below](cad/assembly.png)
 
 [Full-size render](cad/assembly.png) · [SolidCraft views](cad/README.md) · [Build status](docs/print-build.md) · [Printable parts](#parts-in-this-repository)
